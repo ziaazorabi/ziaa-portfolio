@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ziaa Zorabi — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage:       #8a9e85;
+    --sage-light: #b8c9b4;
+    --sage-pale:  #e8efe6;
+    --olive:      #3d4a35;
+    --olive-mid:  #5a6b50;
+    --cream:      #f7f5f0;
+    --warm-white: #fdfcf9;
+    --ink:        #222218;
+    --muted:      #7a7a6e;
+    --rule:       #d8d5cc;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'Jost', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.75; font-weight: 300; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--warm-white); border-bottom: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem; height: 60px;
+  }
+  .nav-logo { font-family: var(--serif); font-weight: 400; font-size: 19px; color: var(--olive); letter-spacing: 0.04em; font-style: italic; }
+  .nav-links { display: flex; }
+  .nav-links a {
+    font-family: var(--sans); font-size: 11px; font-weight: 400;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+    text-decoration: none; padding: 0 1.1rem; height: 60px;
+    display: flex; align-items: center; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--olive); }
+  .nav-links a.active { color: var(--olive); border-bottom: 2px solid var(--sage); }
+
+  /* PAGES */
+  .page { display: none; padding-top: 60px; min-height: 100vh; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .page.active > * { animation: fadeIn 0.45s ease both; }
+  .page.active > *:nth-child(2) { animation-delay: 0.06s; }
+  .page.active > *:nth-child(3) { animation-delay: 0.12s; }
+  .page.active > *:nth-child(4) { animation-delay: 0.18s; }
+  .page.active > *:nth-child(5) { animation-delay: 0.24s; }
+  .page.active > *:nth-child(6) { animation-delay: 0.30s; }
+  .page.active > *:nth-child(7) { animation-delay: 0.36s; }
+
+  /* SHARED */
+  .section { padding: 2.75rem 3rem; border-bottom: 1px solid var(--rule); }
+  .eyebrow { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.6rem; }
+  .display-title { font-family: var(--serif); font-weight: 300; font-size: clamp(2.6rem, 5.5vw, 5rem); line-height: 1.0; color: var(--olive); letter-spacing: -0.01em; }
+  .display-title em { font-style: italic; color: var(--sage); }
+  .section-heading { font-family: var(--serif); font-size: 1.55rem; font-weight: 400; color: var(--olive); margin-bottom: 1rem; }
+  .section-heading em { font-style: italic; }
+  .body-text { font-size: 14px; font-weight: 300; color: var(--muted); line-height: 1.85; max-width: 680px; }
+  .rule-line { width: 36px; height: 1px; background: var(--sage-light); margin: 1.25rem 0; }
+  .quote-band { padding: 2.75rem 3rem; background: var(--olive); border-bottom: 1px solid var(--rule); }
+  .quote-band .eyebrow { color: var(--sage-light); margin-bottom: 0.75rem; }
+  .quote-body { font-family: var(--serif); font-size: clamp(1.2rem, 2.8vw, 1.7rem); font-weight: 300; font-style: italic; color: var(--cream); line-height: 1.65; max-width: 680px; margin-bottom: 0.75rem; }
+  .quote-attr { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #4a6045; }
+  .quote-attr span { color: var(--sage-light); }
+  .footer { text-align: center; padding: 1.25rem; font-size: 11px; letter-spacing: 0.06em; color: var(--muted); border-top: 1px solid var(--rule); background: var(--warm-white); }
+
+  /* HOME */
+  .hero { background: var(--olive); padding: 5rem 3rem 4rem; position: relative; overflow: hidden; }
+  .hero::after { content: ''; position: absolute; right: -80px; bottom: -80px; width: 380px; height: 380px; border-radius: 50%; background: var(--olive-mid); opacity: 0.3; pointer-events: none; }
+  .hero::before { content: ''; position: absolute; right: 80px; top: -50px; width: 200px; height: 200px; border-radius: 50%; background: var(--sage); opacity: 0.12; pointer-events: none; }
+  .hero .eyebrow { color: var(--sage-light); }
+  .hero .display-title { color: var(--cream); }
+  .hero .display-title em { color: var(--sage-light); }
+  .hero-desc { font-family: var(--serif); font-size: 1.1rem; font-style: italic; color: #9aaa95; max-width: 540px; margin: 1.5rem 0 0.75rem; line-height: 1.8; font-weight: 300; }
+  .hero-sub { font-size: 13px; font-weight: 300; color: #5a7055; margin-bottom: 2rem; letter-spacing: 0.03em; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pill { font-size: 10px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid #4a5e42; color: #7a9a75; padding: 4px 13px; border-radius: 20px; }
+  .pill.featured { background: var(--sage); border-color: var(--sage); color: var(--olive); font-weight: 500; }
+
+  .responding-bar { background: var(--sage-pale); border-bottom: 1px solid var(--rule); padding: 1.25rem 3rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .responding-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); font-weight: 500; white-space: nowrap; }
+  .responding-divider { width: 1px; height: 30px; background: var(--rule); flex-shrink: 0; }
+  .responding-role { font-family: var(--serif); font-size: 1.1rem; color: var(--olive); font-style: italic; }
+  .responding-co { font-size: 12px; color: var(--muted); margin-top: 1px; }
+
+  .home-cards { display: grid; grid-template-columns: 1fr 1fr; }
+  .home-card { padding: 2rem 3rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--warm-white); cursor: pointer; transition: background 0.2s; }
+  .home-card:hover { background: var(--sage-pale); }
+  .home-card:nth-child(2n) { border-right: none; }
+  .home-card-num { font-family: var(--serif); font-size: 2.2rem; font-weight: 300; color: var(--rule); line-height: 1; margin-bottom: 0.4rem; }
+  .home-card-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; color: var(--olive); margin-bottom: 0.35rem; }
+  .home-card-body { font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .home-card-arrow { font-size: 11px; letter-spacing: 0.06em; color: var(--sage); margin-top: 0.6rem; display: inline-block; }
+
+  /* ABOUT (new page) */
+  .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0; border-bottom: 1px solid var(--rule); }
+  .about-left { padding: 2.75rem 3rem; border-right: 1px solid var(--rule); }
+  .about-right { padding: 2.75rem 2.5rem; background: var(--warm-white); }
+  .about-right-title { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--sage-pale); }
+  .credential-item { display: flex; gap: 12px; margin-bottom: 1rem; align-items: flex-start; }
+  .cred-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sage); flex-shrink: 0; margin-top: 6px; }
+  .cred-title { font-size: 13px; font-weight: 400; color: var(--olive); line-height: 1.4; margin-bottom: 2px; }
+  .cred-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .lang-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 1rem; }
+  .lang-chip { font-size: 11px; border: 1px solid var(--sage-light); color: var(--olive-mid); padding: 3px 11px; border-radius: 20px; background: var(--cream); }
+
+  .exp-section { padding: 2.75rem 3rem; border-bottom: 1px solid var(--rule); }
+  .exp-item { display: grid; grid-template-columns: 160px 1fr; gap: 2rem; margin-bottom: 1.75rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--rule); align-items: start; }
+  .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .exp-date { font-size: 11px; font-weight: 400; letter-spacing: 0.06em; color: var(--muted); padding-top: 3px; line-height: 1.6; }
+  .exp-role { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; color: var(--olive); margin-bottom: 2px; }
+  .exp-org { font-size: 12px; font-weight: 500; color: var(--sage); letter-spacing: 0.04em; margin-bottom: 0.5rem; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li { font-size: 13px; color: var(--muted); line-height: 1.65; padding-left: 14px; position: relative; margin-bottom: 4px; }
+  .exp-bullets li::before { content: '–'; position: absolute; left: 0; color: var(--sage-light); }
+
+  /* SKILLS */
+  .skills-intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; padding: 2.75rem 3rem; border-bottom: 1px solid var(--rule); background: var(--warm-white); align-items: start; }
+  .skills-stats { display: flex; flex-direction: column; gap: 1.5rem; padding-top: 0.5rem; }
+  .stat-block {}
+  .stat-number { font-family: var(--serif); font-size: 3.5rem; font-weight: 300; color: var(--sage); line-height: 1; }
+  .stat-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+  .skill-group { padding: 2rem 3rem; border-bottom: 1px solid var(--rule); }
+  .skill-group-title { font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage); margin-bottom: 1.5rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--sage-pale); }
+  .skill-row { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 0.9rem; }
+  .skill-name { font-size: 13.5px; font-weight: 300; color: var(--ink); width: 220px; flex-shrink: 0; }
+  .skill-track { flex: 1; height: 1px; background: var(--rule); position: relative; }
+  .skill-fill { height: 1px; background: var(--sage); position: absolute; left: 0; top: 0; }
+  .skill-dot { position: absolute; right: -4px; top: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--sage); border: 2px solid var(--cream); }
+
+  /* CAPSTONE */
+  .cap-banner { background: var(--sage-pale); padding: 3.5rem 3rem 2.5rem; border-bottom: 1px solid var(--rule); position: relative; overflow: hidden; }
+  .cap-banner::after { content: 'MedExpress'; position: absolute; right: -0.05em; bottom: -0.15em; font-family: var(--serif); font-style: italic; font-size: 8vw; color: var(--sage-light); opacity: 0.22; pointer-events: none; white-space: nowrap; line-height: 1; }
+  .cap-banner .display-title { color: var(--olive); }
+  .cap-subtitle { font-family: var(--serif); font-size: 1rem; font-style: italic; color: var(--olive-mid); margin-top: 0.6rem; font-weight: 300; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid var(--rule); }
+  .three-cell { padding: 2rem 2.5rem; border-right: 1px solid var(--rule); background: var(--warm-white); }
+  .three-cell:last-child { border-right: none; }
+  .three-cell-tag { display: inline-block; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; background: var(--sage-pale); color: var(--olive-mid); padding: 3px 10px; border-radius: 20px; margin-bottom: 0.6rem; font-weight: 500; }
+  .three-cell-title { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; color: var(--olive); margin-bottom: 0.4rem; }
+  .three-cell-body { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .statute-row { padding: 1.5rem 3rem; border-bottom: 1px solid var(--rule); background: var(--warm-white); display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .statute-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-right: 0.5rem; font-weight: 500; }
+  .statute-chip { font-size: 11px; border: 1px solid var(--sage-light); color: var(--olive-mid); padding: 4px 12px; border-radius: 20px; background: var(--cream); }
+  .relevance-section { padding: 2.5rem 3rem; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 3px 1fr; gap: 2rem; align-items: start; }
+  .relevance-bar { background: var(--sage); height: 100%; min-height: 80px; }
+  .relevance-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 0.5rem; }
+
+  /* AGILITY */
+  .survey-grid { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--rule); }
+  .survey-col { padding: 2rem 3rem; }
+  .survey-col:first-child { border-right: 1px solid var(--rule); background: var(--sage-pale); }
+  .survey-col-title { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; margin-bottom: 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); }
+  .survey-col:first-child .survey-col-title { color: var(--olive-mid); }
+  .survey-col:last-child .survey-col-title { color: var(--muted); }
+  .check-item { display: flex; gap: 10px; margin-bottom: 0.85rem; align-items: flex-start; }
+  .check-icon { width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 3px; font-size: 9px; }
+  .check-icon.yes { background: var(--sage); color: white; }
+  .check-icon.grow { background: var(--cream); border: 1px solid var(--rule); color: var(--muted); }
+  .check-text { font-size: 13.5px; color: var(--ink); line-height: 1.6; font-weight: 300; }
+  .evolution-row { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 0; padding: 2rem 3rem; border-bottom: 1px solid var(--rule); align-items: center; background: var(--warm-white); }
+  .evo-card { padding: 1.1rem 1.4rem; border: 1px solid var(--rule); border-radius: 2px; }
+  .evo-card.active-card { background: var(--olive); border-color: var(--olive); }
+  .evo-card-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+  .evo-card-label.light { color: #6a8065; }
+  .evo-card-val { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; color: var(--olive); font-style: italic; }
+  .evo-card-val.light { color: var(--cream); }
+  .evo-arrow { font-size: 16px; color: var(--sage-light); padding: 0 0.75rem; text-align: center; }
+
+  /* GROWTH */
+  .growth-hero { background: var(--olive); padding: 4rem 3rem 3rem; border-bottom: 1px solid var(--rule); }
+  .growth-hero .display-title { color: var(--cream); }
+  .growth-hero .display-title em { color: var(--sage-light); }
+  .growth-hero-desc { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: #7a9a75; max-width: 540px; margin-top: 1.1rem; line-height: 1.8; font-weight: 300; }
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--rule); }
+  .stat-cell { padding: 1.5rem 2rem; border-right: 1px solid var(--rule); background: var(--warm-white); }
+  .stat-cell:last-child { border-right: none; }
+  .stat-big { font-family: var(--serif); font-size: 2.8rem; font-weight: 300; color: var(--sage); line-height: 1; margin-bottom: 4px; }
+  .stat-desc { font-size: 12px; color: var(--muted); letter-spacing: 0.02em; line-height: 1.5; }
+  .roadmap-items { padding: 2.5rem 3rem; border-bottom: 1px solid var(--rule); }
+  .roadmap-label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 1.75rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--sage-pale); }
+  .roadmap-item { display: grid; grid-template-columns: 42px 1fr; gap: 1.5rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule); align-items: start; }
+  .roadmap-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .roadmap-circle { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--sage-light); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1.1rem; color: var(--sage); font-style: italic; flex-shrink: 0; }
+  .roadmap-item-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; color: var(--olive); margin-bottom: 0.3rem; }
+  .roadmap-item-body { font-size: 13.5px; color: var(--muted); line-height: 1.75; font-weight: 300; }
+  .closing { background: var(--sage-pale); padding: 3rem 3rem; text-align: center; }
+  .closing-quote { font-family: var(--serif); font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 300; font-style: italic; color: var(--olive); max-width: 600px; margin: 0 auto 1rem; line-height: 1.5; }
+  .closing-sub { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); }
+
+  @media (max-width: 700px) {
+    nav { padding: 0 1rem; }
+    .nav-links a { padding: 0 0.55rem; font-size: 10px; }
+    .hero, .section, .skill-group, .cap-banner, .statute-row, .relevance-section,
+    .ag-hero, .growth-hero, .roadmap-items, .closing, .quote-band,
+    .survey-col, .about-left, .about-right, .exp-section { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .home-cards, .survey-grid, .three-col, .stats-row, .about-grid, .skills-intro { grid-template-columns: 1fr; }
+    .home-card:nth-child(2n), .three-cell { border-right: none; }
+    .three-cell, .stat-cell { border-right: none; border-bottom: 1px solid var(--rule); }
+    .survey-col:first-child { border-right: none; border-bottom: 1px solid var(--rule); }
+    .about-left { border-right: none; border-bottom: 1px solid var(--rule); }
+    .evolution-row { grid-template-columns: 1fr; }
+    .evo-arrow { transform: rotate(90deg); padding: 0.4rem 0; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .responding-divider { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Ziaa Zorabi</div>
+  <div class="nav-links">
+    <a href="#" class="active" onclick="showPage('home',this);return false;">Home</a>
+    <a href="#" onclick="showPage('about',this);return false;">About</a>
+    <a href="#" onclick="showPage('skills',this);return false;">Skills</a>
+    <a href="#" onclick="showPage('capstone',this);return false;">Capstone</a>
+    <a href="#" onclick="showPage('agility',this);return false;">Agility</a>
+    <a href="#" onclick="showPage('growth',this);return false;">Growth</a>
+  </div>
+</nav>
+
+<!-- ══════════ HOME ══════════ -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="eyebrow">e-Portfolio · 2026</div>
+    <div class="display-title">Ziaa<br><em>Zorabi</em></div>
+    <div class="hero-desc">Commerce & Law graduate at Macquarie University. 2026 New Colombo Plan Scholar. Paralegal, global delegate, and aspiring Deals Advisor.</div>
+    <div class="hero-sub">Bachelor of Laws & Commerce · Macquarie University · English · Hindi · Gujarati · Persian</div>
+    <div class="pill-row">
+      <span class="pill featured">Deals Advisory</span>
+      <span class="pill">Commerce + Law</span>
+      <span class="pill">New Colombo Plan Scholar</span>
+      <span class="pill">4 Languages</span>
+      <span class="pill">Bombay High Court</span>
+      <span class="pill">KPMG Foundations</span>
+    </div>
+  </div>
+
+  <div class="responding-bar">
+    <span class="responding-label">Responding to</span>
+    <div class="responding-divider"></div>
+    <div>
+      <div class="responding-role">Deals | Management Consultant — PwC Australia</div>
+      <div class="responding-co">Sydney NSW · Hybrid · Full Time · Strategy & Planning</div>
+    </div>
+  </div>
+
+  <div class="home-cards">
+    <div class="home-card" onclick="showPage('about', document.querySelectorAll('.nav-links a')[1])">
+      <div class="home-card-num">01</div>
+      <div class="home-card-title">About Me</div>
+      <div class="home-card-body">From Bombay High Court to Bangkok's Global Peace Summit — my background across law, international engagement and communications.</div>
+      <div class="home-card-arrow">Explore →</div>
+    </div>
+    <div class="home-card" onclick="showPage('skills', document.querySelectorAll('.nav-links a')[2])">
+      <div class="home-card-num">02</div>
+      <div class="home-card-title">My Skills</div>
+      <div class="home-card-body">Legal analysis, governance design, cross-cultural communication and project delivery — mapped directly to PwC's requirements.</div>
+      <div class="home-card-arrow">Explore →</div>
+    </div>
+    <div class="home-card" onclick="showPage('capstone', document.querySelectorAll('.nav-links a')[3])">
+      <div class="home-card-num">03</div>
+      <div class="home-card-title">Capstone — MedExpress</div>
+      <div class="home-card-body">Workforce strategy, multi-statute compliance and stakeholder ecosystem design for a real-world healthcare enterprise.</div>
+      <div class="home-card-arrow">Explore →</div>
+    </div>
+    <div class="home-card" onclick="showPage('agility', document.querySelectorAll('.nav-links a')[4])">
+      <div class="home-card-num">04</div>
+      <div class="home-card-title">Agility Challenge</div>
+      <div class="home-card-body">How I evolved from task executor to strategic facilitator — and what that means for my approach to deal teams.</div>
+      <div class="home-card-arrow">Explore →</div>
+    </div>
+  </div>
+  <div class="footer">Macquarie University · MQBS3010 · Bachelor of Commerce / Bachelor of Laws</div>
+</div>
+
+<!-- ══════════ ABOUT ══════════ -->
+<div id="about" class="page">
+
+  <div class="section" style="background:var(--warm-white)">
+    <div class="eyebrow">Page 01</div>
+    <div class="display-title">About<br><em>Me</em></div>
+    <div class="rule-line"></div>
+    <div class="body-text">I am a penultimate-year Bachelor of Laws and Commerce student at Macquarie University, a 2026 Department of Foreign Affairs New Colombo Plan Scholar, and a practising paralegal. My work spans litigation support, international legal systems, cross-cultural communication, and strategic communications — giving me a genuinely multidimensional foundation for a career in Deals Advisory.</div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-left">
+      <div class="about-right-title">Key credentials</div>
+      <div class="credential-item"><div class="cred-dot"></div><div><div class="cred-title">2026 New Colombo Plan Scholar</div><div class="cred-sub">Department of Foreign Affairs & Trade · one of 300 Australian students selected nationally · academic study and professional placements in India</div></div></div>
+      <div class="credential-item"><div class="cred-dot"></div><div><div class="cred-title">KPMG Foundations Program</div><div class="cred-sub">Participant, 2025</div></div></div>
+      <div class="credential-item"><div class="cred-dot"></div><div><div class="cred-title">Future is Female Sprint</div><div class="cred-sub">The Australian School of Entrepreneurship, 2025</div></div></div>
+      <div class="credential-item"><div class="cred-dot"></div><div><div class="cred-title">Australian Delegate — 3rd Global Peace Summit</div><div class="cred-sub">Humanitarian Affairs · Bangkok, 2024 · high-level debates alongside delegates from Harvard, LSE and NUS</div></div></div>
+      <div class="credential-item"><div class="cred-dot"></div><div><div class="cred-title">UN Youth Australia Delegate</div><div class="cred-sub">Young Diplomat Tour (2021) · Timor-Leste Program (2020)</div></div></div>
+      <div class="credential-item"><div class="cred-dot"></div><div><div class="cred-title">Academic distinctions</div><div class="cred-sub">Equity & Trusts · Criminal Law · Economics · Cross-Cultural Management · Global Business and Law</div></div></div>
+    </div>
+    <div class="about-right">
+      <div class="about-right-title">Languages</div>
+      <div class="lang-row">
+        <span class="lang-chip">English — Native</span>
+        <span class="lang-chip">Hindi — Proficient</span>
+        <span class="lang-chip">Gujarati — Proficient</span>
+        <span class="lang-chip">Persian — Working</span>
+      </div>
+      <div style="margin-top:2rem">
+        <div class="about-right-title">Education</div>
+        <div class="credential-item" style="margin-bottom:0.75rem"><div class="cred-dot"></div><div><div class="cred-title">Bachelor of Laws & Commerce</div><div class="cred-sub">Macquarie University · Feb 2023 – Nov 2027</div></div></div>
+        <div class="credential-item"><div class="cred-dot"></div><div><div class="cred-title">HSC — Baulkham Hills High School</div><div class="cred-sub">Finalist, Hills Shire Youth Ambassador (2022)</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-section">
+    <div class="about-right-title" style="margin-bottom:1.75rem">Experience highlights</div>
+
+    <div class="exp-item">
+      <div class="exp-date">Nov 2025 – Present</div>
+      <div>
+        <div class="exp-role">Paralegal</div>
+        <div class="exp-org">Francom Group · Sydney</div>
+        <ul class="exp-bullets">
+          <li>Drafted and managed 150+ legal documents including pleadings, statements of claim and enforcement applications under strict court deadlines</li>
+          <li>Managed a portfolio of 110+ active matters across multiple jurisdictions</li>
+          <li>Conducted legal research and evidentiary analysis supporting litigation strategy, including insurance policy review and ASIC/PPSR searches</li>
+          <li>Achieved an average 24–48 hour turnaround liaising with clients, debtors and third parties</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Dec 2024 – Jan 2025</div>
+      <div>
+        <div class="exp-role">Legal Intern</div>
+        <div class="exp-org">Cherag Bulsara · Bombay High Court, Mumbai</div>
+        <ul class="exp-bullets">
+          <li>Drafted memoranda and pleadings in civil and commercial litigation before the Bombay High Court</li>
+          <li>Managed 35+ case files and coordinated scheduling between counsel, clients and court officers</li>
+          <li>Gained direct exposure to comparative legal systems, cross-border procedure and international litigation strategy</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Nov 2025 – Mar 2026</div>
+      <div>
+        <div class="exp-role">Marketing & PR Intern</div>
+        <div class="exp-org">The Original Spin · Sydney</div>
+        <ul class="exp-bullets">
+          <li>Supported national campaigns for Sydney Writers' Festival, Parkes Elvis Festival and Sydney Mardi Gras — contributing to 250,000+ digital impressions</li>
+          <li>Analysed audience metrics contributing to a 22% increase in digital performance</li>
+          <li>Coordinated execution across 15+ stakeholders including sponsors and media outlets</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Feb 2023 – Jan 2024</div>
+      <div>
+        <div class="exp-role">Student Volunteer — Centre for Environmental Law</div>
+        <div class="exp-org">Macquarie University · under Professor Surya Deva & Dr. Constantinos Yiallourides</div>
+        <ul class="exp-bullets">
+          <li>Conducted 80+ hours of legal research on environmental case law, statutory reforms and international frameworks</li>
+          <li>Drafted 10+ submissions and case summaries for the Centre's quarterly newsletter</li>
+          <li>Liaised with Justice Preston of the NSW Land and Environmental Court and senior academics</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Ziaa Zorabi · MQBS3010 · Macquarie University 2026</div>
+</div>
+
+<!-- ══════════ SKILLS ══════════ -->
+<div id="skills" class="page">
+
+  <div class="skills-intro">
+    <div>
+      <div class="eyebrow">Page 02</div>
+      <div class="display-title">My<br><em>Skills</em></div>
+      <div class="rule-line"></div>
+      <div class="body-text">Competencies built through real legal practice, international experience, and the MQBS3010 Capstone — mapped directly to what PwC Deals Advisory requires: legal acumen, commercial insight, and the ability to collaborate across disciplines under pressure.</div>
+    </div>
+    <div class="skills-stats">
+      <div class="stat-block"><div class="stat-number">150+</div><div class="stat-label">Legal documents drafted<br>at Francom Group</div></div>
+      <div class="stat-block"><div class="stat-number">4</div><div class="stat-label">Languages spoken</div></div>
+      <div class="stat-block"><div class="stat-number">2</div><div class="stat-label">International legal<br>systems practised in</div></div>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <div class="skill-group-title">Legal & Analytical</div>
+    <div class="skill-row"><span class="skill-name">Legal compliance & drafting</span><div class="skill-track"><div class="skill-fill" style="width:93%"><div class="skill-dot"></div></div></div></div>
+    <div class="skill-row"><span class="skill-name">Governance framework design</span><div class="skill-track"><div class="skill-fill" style="width:87%"><div class="skill-dot"></div></div></div></div>
+    <div class="skill-row"><span class="skill-name">Legal research & analysis</span><div class="skill-track"><div class="skill-fill" style="width:90%"><div class="skill-dot"></div></div></div></div>
+    <div class="skill-row"><span class="skill-name">Risk & regulatory assessment</span><div class="skill-track"><div class="skill-fill" style="width:84%"><div class="skill-dot"></div></div></div></div>
+    <div class="skill-row"><span class="skill-name">Commercial strategy</span><div class="skill-track"><div class="skill-fill" style="width:78%"><div class="skill-dot"></div></div></div></div>
+  </div>
+
+  <div class="skill-group">
+    <div class="skill-group-title">Communication & Stakeholder Management</div>
+    <div class="skill-row"><span class="skill-name">Business & legal writing</span><div class="skill-track"><div class="skill-fill" style="width:92%"><div class="skill-dot"></div></div></div></div>
+    <div class="skill-row"><span class="skill-name">Cross-cultural communication</span><div class="skill-track"><div class="skill-fill" style="width:88%"><div class="skill-dot"></div></div></div></div>
+    <div class="skill-row"><span class="skill-name">Stakeholder coordination</span><div class="skill-track"><div class="skill-fill" style="width:85%"><div class="skill-dot"></div></div></div></div>
+    <div class="skill-row"><span class="skill-name">Persuasive communication</span><div class="skill-track"><div class="skill-fill" style="width:83%"><div class="skill-dot"></div></div></div></div>
+  </div>
+
+  <div class="skill-group">
+    <div class="skill-group-title">Collaboration & Leadership</div>
+    <div class="skill-row"><span class="skill-name">Interdisciplinary teamwork</span><div class="skill-track"><div class="skill-fill" style="width:88%"><div class="skill-dot"></div></div></div></div>
+    <div class="skill-row"><span class="skill-name">Project & file management</span><div class="skill-track"><div class="skill-fill" style="width:90%"><div class="skill-dot"></div></div></div></div>
+    <div class="skill-row"><span class="skill-name">Facilitative leadership</span><div class="skill-track"><div class="skill-fill" style="width:76%"><div class="skill-dot"></div></div></div></div>
+    <div class="skill-row"><span class="skill-name">Content & digital strategy</span><div class="skill-track"><div class="skill-fill" style="width:80%"><div class="skill-dot"></div></div></div></div>
+  </div>
+
+  <div class="quote-band">
+    <div class="eyebrow">Industry insight</div>
+    <div class="quote-body">"Effective organisations simplify complexity through accessible communication systems capable of supporting collaborative alignment."</div>
+    <div class="quote-attr">— <span>Senior Business Partner at Accenture</span> · MQBS3010 Industry Guest</div>
+  </div>
+
+  <div class="section" style="background:var(--warm-white)">
+    <div class="section-heading">How this maps to <em>PwC</em></div>
+    <div class="body-text">PwC Deals Advisory requires professionals who can navigate legal due diligence, manage cross-functional stakeholders, and deliver clear written analysis under pressure. My double degree, paralegal experience across 110+ matters, Bombay High Court internship, and Capstone governance work demonstrate exactly this — legal precision applied within commercial and strategic contexts, coordinated across multiple jurisdictions and stakeholder groups.</div>
+  </div>
+
+  <div class="footer">Skills evidence · MQBS3010 Capstone, Francom Group, Bombay High Court · 2026</div>
+</div>
+
+<!-- ══════════ CAPSTONE ══════════ -->
+<div id="capstone" class="page">
+
+  <div class="cap-banner">
+    <div class="eyebrow">Page 03 — Capstone Project</div>
+    <div class="display-title">Med<em>Express</em></div>
+    <div class="cap-subtitle">Workforce, Governance & Cross-Cultural Management Strategy · Chapter 5 · UN SDG 10: Reduced Inequalities</div>
+  </div>
+
+  <div class="three-col">
+    <div class="three-cell">
+      <span class="three-cell-tag">§ 5.2</span>
+      <div class="three-cell-title">Workforce Model</div>
+      <div class="three-cell-body">Applied Lee's Push-Pull Migration Theory to design an international clinician recruitment model with domestic pathway partnerships at UoW and UoN. Retention addressed through the Clear Care Platform.</div>
+    </div>
+    <div class="three-cell">
+      <span class="three-cell-tag">§ 5.3</span>
+      <div class="three-cell-title">Cross-Cultural Systems</div>
+      <div class="three-cell-body">Applied Hofstede's Cultural Dimensions to identify power-distance and uncertainty-avoidance risks. Designed scenario-based simulations and multilingual tools — directly informed by my own cross-cultural legal experience in India and internationally.</div>
+    </div>
+    <div class="three-cell">
+      <span class="three-cell-tag">§ 5.4</span>
+      <div class="three-cell-title">Governance & Compliance</div>
+      <div class="three-cell-body">Analysed five statutes to design a legally compliant operating model, positioning MedExpress as a support unit to NSW Ambulance — enabling healthcare innovation within regulatory constraints.</div>
+    </div>
+  </div>
+
+  <div class="statute-row">
+    <span class="statute-label">Statutes applied</span>
+    <span class="statute-chip">Health Services Act 1997 (NSW)</span>
+    <span class="statute-chip">Ambulance Services Act 2015 (NSW)</span>
+    <span class="statute-chip">HP Regulation National Law</span>
+    <span class="statute-chip">WHS Act 2011 (NSW)</span>
+    <span class="statute-chip">Privacy Act 1988 (Cth)</span>
+  </div>
+
+  <div class="section" style="background:var(--warm-white)">
+    <div class="section-heading">The <em>Clear Care Platform</em></div>
+    <div class="body-text">A centralised tablet-based system across all MedExpress vehicles — combining multilingual communication training, scenario-based emergency simulations, mentorship programs and a continuous monitoring and feedback loop. My cross-cultural management work in this chapter was directly informed by my New Colombo Plan study in India and my internship at the Bombay High Court, giving real-world grounding to the theoretical frameworks applied.</div>
+  </div>
+
+  <div class="quote-band">
+    <div class="eyebrow">Industry insight</div>
+    <div class="quote-body">"Organisational inefficiencies frequently emerge from fragmented communication systems."</div>
+    <div class="quote-attr">— <span>Chief Data and AI Officer at GEC Prudentia</span> · MQBS3010 Industry Guest</div>
+  </div>
+
+  <div class="relevance-section">
+    <div class="relevance-bar"></div>
+    <div>
+      <div class="relevance-label">Relevance to PwC Deals Advisory</div>
+      <div class="body-text" style="max-width:100%">This project mirrors core Deals Advisory functions: statutory analysis in a regulated environment, cross-functional team coordination across Finance, Operations, Legal and Implementation, and stakeholder ecosystem mapping using Freeman's Stakeholder Theory. Applying the Resource-Based View — framing governance as strategic infrastructure rather than compliance overhead — reflects exactly the commercial mindset PwC values. The $30,000 RTO accreditation budget I developed with the Finance team demonstrates comfort translating legal requirements into real commercial constraints.</div>
+    </div>
+  </div>
+
+  <div class="footer">MedExpress · MQBS3010 Capstone · Macquarie Business School · 2026</div>
+</div>
+
+<!-- ══════════ AGILITY ══════════ -->
+<div id="agility" class="page">
+
+  <div class="section" style="background:var(--warm-white)">
+    <div class="eyebrow">Page 04</div>
+    <div class="display-title">Agility<br><em>Challenge</em></div>
+    <div class="rule-line"></div>
+    <div class="body-text">A cross-disciplinary team project proposing a regional ambulance innovation. Reflective data drawn from the School of Psychological Sciences teamwork survey — used as a core evidence tool throughout. This experience sits alongside my broader record of high-pressure, cross-functional collaboration: coordinating 110+ legal matters, managing 15+ stakeholders in national campaigns, and representing Australia at international forums.</div>
+  </div>
+
+  <div class="evolution-row">
+    <div class="evo-card">
+      <div class="evo-card-label">Starting point</div>
+      <div class="evo-card-val">Task executor</div>
+    </div>
+    <div class="evo-arrow">→</div>
+    <div class="evo-card">
+      <div class="evo-card-label">Turning point</div>
+      <div class="evo-card-val">Proactive ownership</div>
+    </div>
+    <div class="evo-arrow">→</div>
+    <div class="evo-card active-card">
+      <div class="evo-card-label light">Outcome</div>
+      <div class="evo-card-val light">Strategic facilitator</div>
+    </div>
+  </div>
+
+  <div class="survey-grid">
+    <div class="survey-col">
+      <div class="survey-col-title">Strengths identified</div>
+      <div class="check-item"><div class="check-icon yes">✓</div><div class="check-text">High psychological safety and trust across the team</div></div>
+      <div class="check-item"><div class="check-icon yes">✓</div><div class="check-text">Consistent reliability and task execution (personal feedback)</div></div>
+      <div class="check-item"><div class="check-icon yes">✓</div><div class="check-text">Open idea-sharing across academic disciplines</div></div>
+      <div class="check-item"><div class="check-icon yes">✓</div><div class="check-text">Organisation and structured contribution recognised by peers</div></div>
+    </div>
+    <div class="survey-col">
+      <div class="survey-col-title">Growth areas</div>
+      <div class="check-item"><div class="check-icon grow">→</div><div class="check-text">Moderate group identification — collective ownership not fully developed</div></div>
+      <div class="check-item"><div class="check-icon grow">→</div><div class="check-text">Collective leadership needed more even distribution</div></div>
+      <div class="check-item"><div class="check-icon grow">→</div><div class="check-text">Low conflict levels — harmony sometimes prioritised over critical evaluation</div></div>
+    </div>
+  </div>
+
+  <div class="section" style="background:var(--warm-white)">
+    <div class="section-heading">What I would do <em>differently</em></div>
+    <div class="body-text">Implement structured communication systems from day one — scheduled check-ins, shared responsibility tables, clearly defined roles. Most importantly, actively normalise constructive disagreement early. The Agility Challenge showed me where this gap exists. My experience coordinating high-volume litigation files and managing multi-stakeholder campaigns gives me the practical tools to close it in a professional setting.</div>
+  </div>
+
+  <div class="quote-band">
+    <div class="eyebrow">Industry insight</div>
+    <div class="quote-body">"Employability increasingly depends upon adaptability and the ability to operate effectively within multidisciplinary environments."</div>
+    <div class="quote-attr">— <span>Associate Dean at Macquarie Business School</span> · MQBS3010 Industry Guest</div>
+  </div>
+
+  <div class="footer">Agility Challenge · MQBS3010 · School of Psychological Sciences Survey · 2026</div>
+</div>
+
+<!-- ══════════ GROWTH ══════════ -->
+<div id="growth" class="page">
+
+  <div class="growth-hero">
+    <div class="eyebrow">Page 05</div>
+    <div class="display-title">Growth<br>&amp; <em>Goals</em></div>
+    <div class="growth-hero-desc">From Baulkham Hills to the Bombay High Court to PwC — an evidence-based development plan grounded in real experience, not aspiration alone.</div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-cell"><div class="stat-big">150+</div><div class="stat-desc">Legal documents<br>drafted as paralegal</div></div>
+    <div class="stat-cell"><div class="stat-big">4</div><div class="stat-desc">Languages<br>spoken</div></div>
+    <div class="stat-cell"><div class="stat-big">3</div><div class="stat-desc">Industry guests<br>cited in portfolio</div></div>
+    <div class="stat-cell"><div class="stat-big">2</div><div class="stat-desc">Legal jurisdictions<br>practised in</div></div>
+  </div>
+
+  <div class="section" style="background:var(--warm-white)">
+    <div class="section-heading">Where I am <em>now</em></div>
+    <div class="body-text">Through paralegal work across 110+ active matters, a Bombay High Court internship, the New Colombo Plan, KPMG Foundations, the Global Peace Summit, and the MQBS3010 Capstone, I have developed the capacity to apply legal frameworks, manage complex stakeholders, and communicate across cultures in genuinely high-pressure environments. The shift I have experienced — from task executor to strategic facilitator — mirrors the trajectory PwC describes in its graduate development pathway.</div>
+  </div>
+
+  <div class="roadmap-items">
+    <div class="roadmap-label">Development roadmap</div>
+    <div class="roadmap-item">
+      <div class="roadmap-circle">i</div>
+      <div>
+        <div class="roadmap-item-title">Financial modelling & deal mechanics</div>
+        <div class="roadmap-item-body">Strengthen understanding of M&A valuation, due diligence processes and deal structuring — building directly on my legal and commercial foundation from paralegal practice and the Capstone.</div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-circle">ii</div>
+      <div>
+        <div class="roadmap-item-title">Constructive challenge in teams</div>
+        <div class="roadmap-item-body">Move deliberately from harmony-preservation to rigorous idea-testing. The Agility Challenge showed me exactly where this gap exists — my refinement plan, supported by my experience in international debate forums, addresses it directly.</div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-circle">iii</div>
+      <div>
+        <div class="roadmap-item-title">Systems thinking at enterprise scale</div>
+        <div class="roadmap-item-body">Deepen ability to map how individual workstreams interact across a complex deal architecture. My MedExpress chapter demonstrated this at project level — PwC demands it across multi-party, multi-jurisdictional transactions.</div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-circle">iv</div>
+      <div>
+        <div class="roadmap-item-title">Indo-Pacific market intelligence</div>
+        <div class="roadmap-item-body">My New Colombo Plan placement in India is building direct insight into comparative legal systems, cross-border governance and emerging market dynamics — directly relevant to PwC's clients across financial services, technology, and healthcare sectors.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="closing">
+    <div class="closing-quote">"Ready to bring legal precision, cross-cultural fluency, and commercial insight to the deal table."</div>
+    <div class="closing-sub">Ziaa Zorabi · Commerce / Law · Macquarie University · 2026</div>
+  </div>
+
+  <div class="footer">MQBS3010 Assessment 3 — Showcasing Your Employability · Macquarie Business School · 2026</div>
+</div>
+
+<script>
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (el && el.classList) el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
